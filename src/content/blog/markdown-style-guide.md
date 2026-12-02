@@ -15,6 +15,21 @@ See our attached [technical PDF](https://github.com/Bazzarro/BaseBallAttendanceS
 
 Requires Python 3.10+.
 
+### Option A: Automated Setup Script (macOS / Linux / Git Bash)
+
+Clone the repository and run `./run.sh`. The script executes sequentially—installing dependencies, building `baseball_attendance.db` (if not already present), and launching the Dash server only after database setup completes:
+
+```bash
+git clone https://github.com/Bazzarro/BaseBallAttendanceSimulator.git
+cd BaseBallAttendanceSimulator
+chmod +x run.sh
+./run.sh
+```
+
+### Option B: Manual Step-by-Step Setup (All Platforms)
+
+If you are on Windows Command Prompt/PowerShell or prefer running each step manually:
+
 ```bash
 git clone https://github.com/Bazzarro/BaseBallAttendanceSimulator.git
 cd BaseBallAttendanceSimulator
@@ -153,6 +168,7 @@ BaseBallAttendanceSimulator/
 ├── queries.py             # AttendanceAnalyzer: all SQL queries
 ├── simulator.py           # Backend simulation engine (invoked by the dashboard)
 ├── benchmark.py           # Index performance benchmark
+├── run.sh                 # Automated setup & launch script (Unix / Git Bash)
 ├── requirements.txt
 ├── frontend/              # Dash multi-page web application (v2.0.0)
 │   ├── requirements.txt
@@ -186,7 +202,7 @@ BaseBallAttendanceSimulator/
 | `Database not found` | Run `python db_setup.py` from the project root before starting the dashboard. |
 | `Database already exists` | Expected. Use `--force` only if you want to rebuild. |
 | `Home team and visiting team cannot be the same franchise` | Select two different teams in the Game Simulator dropdowns. |
-| `./run.sh` fails on Windows | It expects a Unix virtual environment. Use the dashboard commands in Quick Start instead. |
+| `./run.sh` fails on Windows | Native Command Prompt and PowerShell do not execute `.sh` scripts. Use Git Bash or follow **Option B: Manual Step-by-Step Setup** in Quick Start. |
 
 ## Sources
 - RetroSheet Spreadsheets Repositories: [Link](https://www.retrosheet.org/downloads/csvdownloads.html)
