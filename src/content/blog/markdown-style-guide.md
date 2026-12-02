@@ -44,10 +44,6 @@ Once running, open **http://localhost:8050** in your browser.
 
 > **Windows:** if `python` can't find pandas or dash, you may have more than one Python installed. Use the launcher with a version, e.g. `py -3.13 db_setup.py`.
 
-## Dashboard & Simulator Usage
-
-The simulator is built directly into the Dash web application (v2.0.0) alongside the league analytics views, removing the need to run separate CLI commands for forecasts. See [frontend/README.md](https://github.com/Bazzarro/BaseBallAttendanceSimulator/blob/main/frontend/README.md) for adding pages and styling.
-
 ### 1. League Overview (`/`)
 The landing page displays executive summary cards and high-level league trends:
 - **KPI Cards:** Total regular-season games, active stadiums (since 2020), average attendance, average runs per game, and average listed ballpark capacity filled.
@@ -97,8 +93,6 @@ Click **Play Ball — Run Simulation** to view the report in the **Scoreboard Fo
 
 **Confidence Basis** shows how the prediction was made. The simulator first averages past games with the same matchup, weekday, and day/night. If there are too few of those, it widens the search in steps: matchup + weekday, then matchup only, then the home team's overall average. `n` is the number of games used.
 
-*(Note: Advanced users can still invoke `python simulator.py -i` or pass CLI flags directly from the root directory if needed, as the dashboard's `/simulator` page executes `simulator.py` under the hood.)*
-
 ### Team codes
 
 Codes follow Retrosheet, which marks the league in two-team cities (`NYA` Yankees / `NYN` Mets, `CHA` White Sox / `CHN` Cubs).
@@ -115,16 +109,6 @@ Codes follow Retrosheet, which marks the league in two-team cities (`NYA` Yankee
 | CLE | Guardians | NYN | Mets | TEX | Rangers |
 | COL | Rockies | NYA | Yankees | TOR | Blue Jays |
 | DET | Tigers | ATH | Athletics | WAS | Nationals |
-
-### Benchmark
-
-Run from the project root to time four simulator queries with and without the composite indexes, then restore the indexes:
-
-```bash
-python benchmark.py
-```
-
-Recorded results are in [benchmark_results.md](https://github.com/Bazzarro/BaseBallAttendanceSimulator/blob/main/benchmark_results.md).
 
 ### Rebuilding the database
 
@@ -185,14 +169,6 @@ BaseBallAttendanceSimulator/
 ```
 
 `baseball_attendance.db` is generated and not committed.
-
-## Known limitations
-
-- 2020 games played without fans are stored with attendance 0, which lowers team averages slightly (excluded from historical comparisons on the Attendance Analytics page).
-- Night games are recorded with sky = `night`, so "sunny" weather only describes day games.
-- Some games, mostly in domes, have a temperature of 0 and are counted as "Cold".
-- Some Gametime listings report a maximum price of 0, which lowers the predicted ceiling price.
-- Park capacity fill percentages on the Attendance Analytics page use available park-level listings and may exceed 100% when recorded attendance exceeds listed capacity.
 
 ## Troubleshooting
 
