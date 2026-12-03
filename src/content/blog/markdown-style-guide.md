@@ -11,7 +11,6 @@ See our attached [technical PDF](https://github.com/Bazzarro/BaseBallAttendanceS
 ## Quick start
 
 - **Analytics Dashboard (Dash v2.0.0):** multi-page web interface featuring league-wide overview metrics, detailed park and weather analytics, and the interactive Game Simulator.
-- **Query benchmark:** measures how much the composite indexes speed up the simulator's queries.
 
 Requires Python 3.10+.
 
@@ -35,9 +34,9 @@ git clone https://github.com/Bazzarro/BaseBallAttendanceSimulator.git
 cd BaseBallAttendanceSimulator
 pip install -r requirements.txt
 pip install -r frontend/requirements.txt
-python db_setup.py              # builds baseball_attendance.db from the CSVs
+python db_setup.py # builds baseball_attendance.db from the CSVs
 cd frontend/src
-python app.py                   # start the dashboard & simulator
+python app.py # start the dashboard & simulator
 ```
 
 Once running, open **http://localhost:8050** in your browser.
@@ -110,14 +109,6 @@ Codes follow Retrosheet, which marks the league in two-team cities (`NYA` Yankee
 | COL | Rockies | NYA | Yankees | TOR | Blue Jays |
 | DET | Tigers | ATH | Athletics | WAS | Nationals |
 
-### Rebuilding the database
-
-`db_setup.py` won't overwrite an existing database. To rebuild after changing the CSVs:
-
-```bash
-python db_setup.py --force
-```
-
 ## How it works
 
 ```
@@ -127,7 +118,7 @@ clean_*.csv ──► db_setup.py ──► baseball_attendance.db ──► que
 
 - **`db_setup.py`** creates the schema, loads the CSVs, and links the ticket data to the game data. Ticket sites name games in text ("Pittsburgh Pirates at New York Mets"), so a regex and a team lookup table turn those names into team codes. A venue map does the same for stadium IDs. Gametime prices are stored in cents and converted to dollars.
 - **`queries.py`** holds all the SQL in one class, `AttendanceAnalyzer`. Every method runs a parameterized query and returns a pandas DataFrame.
-- **`frontend/` (Dash)** serves the multi-page web interface (`Overview`, `Attendance Analytics`, and `Game Simulator`). Analytics pages query `AttendanceAnalyzer` directly, while the `/simulator` page invokes `simulator.py` via subprocess and renders its live scoreboard output. Neither the dashboard, `simulator.py`, nor `benchmark.py` builds raw SQL from user input.
+- **`frontend/` (Dash)** serves the multi-page web interface (`Overview`, `Attendance Analytics`, and `Game Simulator`). Analytics pages query `AttendanceAnalyzer` directly, while the `/simulator` page invokes `simulator.py` via subprocess and renders its live scoreboard output. 
 
 ### Database
 
@@ -167,8 +158,6 @@ BaseBallAttendanceSimulator/
 └── docs/
     └── technical_report/  # Technical report source (report.html) and screenshots
 ```
-
-`baseball_attendance.db` is generated and not committed.
 
 ## Troubleshooting
 
